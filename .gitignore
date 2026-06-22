@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+candidates.jsonl
+candidates.jsonl.gz
+submission.csv
+submission_sample.csv
+.DS_Store
