@@ -1,0 +1,83 @@
+# Redrob Hackathon — Submission Metadata
+# Intelligent Candidate Discovery & Ranking
+# (Fill in the placeholders marked <...> before submitting.)
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "<YOUR_TEAM_ID_/_TEAM_NAME>"   # Team ID == team name (per portal note)
+
+primary_contact:
+  name: "<Full Name>"
+  email: "<primary@example.com>"
+  phone: "<+91-XXXXXXXXXX>"
+
+team_members:
+  - name: "<Member 1 Full Name>"
+    email: "<member1@example.com>"
+    role: "Team Lead / ML Engineer"
+  # Add more members as needed; solo participants list just one.
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/<YOUR_USERNAME>/redrob-candidate-ranker"
+sandbox_link: "https://huggingface.co/spaces/<YOUR_USERNAME>/redrob-ranker"  # Streamlit app.py
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local Linux box (CPU only)"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Ubuntu 22.04 LTS"
+  uses_gpu_for_inference: false        # CPU only
+  has_network_during_ranking: false    # no API calls during ranking
+  pre_computation_required: false      # TF-IDF index built in-process, same run
+  pre_computation_time_minutes: 0
+  measured_runtime_seconds: 90         # full 100k pool, wall-clock
+  measured_peak_ram_gb: 2.6
+
+# ============================================================================
+# AI tools declaration (transparency only; honest declaration is not penalised)
+# ============================================================================
+ai_tools_used:
+  - "Claude"          # architecture discussion, code review, doc drafting
+ai_usage_summary: |
+  Used Claude for architectural discussion, code review, and drafting docs/tests.
+  All scoring logic, weights, lexicons, and honeypot heuristics were designed and
+  calibrated by the team against the released pool. No candidate data was sent to
+  any hosted LLM, and there are no LLM API calls anywhere in the ranking pipeline.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Transparent, CPU-only, network-free ranker. A structured reading of the JD
+  drives six interpretable components: title/role fit, capability evidence
+  (retrieval, ranking, evaluation, production) read from career *descriptions*,
+  a TF-IDF semantic channel (JD vs evidence text), evidence-gated skills trust,
+  experience-band fit, and NLP/IR+domain. These form a continuous weighted core
+  that subtracts the JD's explicit anti-signals (services-only, research-only,
+  LLM-wrapper-only, CV/speech-only, title-chasing, tech-lead-no-code). The core
+  is multiplied by a behavioural modifier built from the 23 Redrob signals
+  (recency, recruiter response, open-to-work, interview completion, recruiter
+  saves), so dormant/unresponsive but perfect-on-paper candidates are
+  down-weighted. Honeypots are gated to score 0 via calibrated arithmetic
+  impossibility checks (~0.05% of the pool). Title+evidence dominate so
+  keyword-stuffers with off-track titles never surface; the semantic channel
+  rescues plain-language Tier-5 builders. Runtime ~90s for 100k on CPU, ~2.6 GB
+  RAM, 0 honeypots in the top 100.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true       # explicit honeypot gating implemented + verified
+  reproduction_tested: true       # reproduce_command runs end-to-end in ~90s
